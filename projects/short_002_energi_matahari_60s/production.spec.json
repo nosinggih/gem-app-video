@@ -1,0 +1,1454 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": {
+    "id": "short_002_energi_matahari_60s",
+    "title": "1 Jam Cahaya Matahari Cukup untuk Seluruh Bumi 1 Tahun?",
+    "language": "id-ID",
+    "description": "YouTube Short 60 detik dibangun 100% dari Reusable Library Phase 6.",
+    "seed": 20260601
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspectRatio": "9:16",
+    "format": "mp4",
+    "videoCodec": "h264",
+    "audioCodec": "aac"
+  },
+  "style": {
+    "stylePackId": "style_cyber_explainer_v1",
+    "palette": {
+      "background": "#070b1a",
+      "primary": "#00f5d4",
+      "accent": "#f72585",
+      "text": "#f1f5f9"
+    },
+    "lightingPreset": "neon_cyan_key",
+    "fogColor": "#0c1430",
+    "fogDensity": 0.032
+  },
+  "assetManifestPath": "assets/manifest.json",
+  "audio": {
+    "voiceover": {
+      "provider": "gemini-tts",
+      "voiceId": "Kore",
+      "scriptText": "Tahukah kamu satu jam sinar matahari yang menyentuh bumi menyimpan energi lebih besar dari kebutuhan seluruh manusia selama satu tahun penuh? Mari kita bedah datanya!"
+    },
+    "ducking": {
+      "enabled": true,
+      "thresholdDb": -24,
+      "ratio": 6,
+      "reductionDb": -10
+    },
+    "normalization": {
+      "enabled": true,
+      "targetLufs": -14,
+      "truePeakDb": -1.5
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "language": "id-ID",
+    "stylePreset": "shorts_bold_center",
+    "maxCharsPerLine": 22,
+    "position": "bottom"
+  },
+  "render": {
+    "mode": "production",
+    "frameSink": "ffmpeg_pipe",
+    "outputPath": "projects/short_002_energi_matahari_60s/renders/final.mp4",
+    "tempDir": ".tmp/short_002_energi_matahari_60s",
+    "deterministic": true,
+    "resolutionScale": 1
+  },
+  "scenes": [
+    {
+      "id": "sc_01_hook",
+      "durationSec": 5,
+      "narrativePurpose": "Hook mengejutkan tentang potensi energi surya.",
+      "compositionMode": "2.5d",
+      "environmentId": "env_tropical_street_01",
+      "characterIds": [
+        "char_narrator_01"
+      ],
+      "layers": [
+        {
+          "id": "sc_01_hook_bg",
+          "kind": "background",
+          "assetId": "vis_bg_tropical_day",
+          "depth": -9,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_01_hook_midground",
+          "kind": "midground",
+          "assetId": "vis_mg_skyline_silhouette",
+          "depth": -5,
+          "position": {
+            "x": 0,
+            "y": -1.4,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.12,
+            "y": 1.12,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            {
+              "preset": "drift",
+              "intensity": 0.45
+            }
+          ]
+        },
+        {
+          "id": "sc_01_hook_char",
+          "kind": "character",
+          "characterId": "char_narrator_01",
+          "variant": "excited",
+          "depth": -1.6,
+          "position": {
+            "x": 0,
+            "y": -1.5,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            {
+              "preset": "anticipation_pop",
+              "startSec": 0,
+              "durationSec": 0.9,
+              "intensity": 0.95
+            },
+            {
+              "preset": "breathe",
+              "intensity": 0.65
+            }
+          ]
+        },
+        {
+          "id": "sc_01_hook_headline",
+          "kind": "text",
+          "text": "1 JAM = ENERGI 1 TAHUN?",
+          "depth": 0.25,
+          "position": {
+            "x": 0,
+            "y": 1.55,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            {
+              "preset": "fade_in",
+              "startSec": 0,
+              "durationSec": 0.45,
+              "easing": "ease_out"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "fast_push_in",
+        "startPosition": {
+          "x": 0,
+          "y": 0,
+          "z": 5.4
+        },
+        "intensity": 0.75,
+        "easing": "ease_out_cubic"
+      },
+      "vfx": [
+        {
+          "type": "flash",
+          "intensity": 0.65,
+          "startSec": 0.1,
+          "durationSec": 0.3,
+          "color": "#ffffff"
+        },
+        {
+          "type": "dust",
+          "intensity": 0.45
+        }
+      ],
+      "transitionOut": {
+        "type": "crossfade",
+        "durationFrames": 10
+      }
+    },
+    {
+      "id": "sc_02_skeptic_question",
+      "durationSec": 6,
+      "narrativePurpose": "Pertanyaan kritis: kenapa kita masih pakai fosil?",
+      "compositionMode": "2.5d",
+      "environmentId": "env_jakarta_rooftop_01",
+      "characterIds": [
+        "char_skeptic_01"
+      ],
+      "layers": [
+        {
+          "id": "sc_02_skeptic_question_bg",
+          "kind": "background",
+          "assetId": "vis_bg_city_dusk",
+          "depth": -9,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_02_skeptic_question_midground",
+          "kind": "midground",
+          "assetId": "vis_mg_skyline_silhouette",
+          "depth": -5,
+          "position": {
+            "x": 0,
+            "y": -1.4,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.12,
+            "y": 1.12,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            {
+              "preset": "drift",
+              "intensity": 0.45
+            }
+          ]
+        },
+        {
+          "id": "sc_02_skeptic_question_char",
+          "kind": "character",
+          "characterId": "char_skeptic_01",
+          "variant": "neutral",
+          "depth": -1.6,
+          "position": {
+            "x": 0,
+            "y": -1.5,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            {
+              "preset": "secondary_bob",
+              "intensity": 0.6
+            }
+          ]
+        },
+        {
+          "id": "sc_02_skeptic_question_headline",
+          "kind": "text",
+          "text": "KOK MASIH PAKAI FOSIL?",
+          "depth": 0.25,
+          "position": {
+            "x": 0,
+            "y": 1.55,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            {
+              "preset": "fade_in",
+              "startSec": 0,
+              "durationSec": 0.45,
+              "easing": "ease_out"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "handheld",
+        "startPosition": {
+          "x": 0,
+          "y": 0,
+          "z": 5
+        },
+        "intensity": 0.65
+      },
+      "vfx": [
+        {
+          "type": "dust",
+          "intensity": 0.4
+        }
+      ],
+      "transitionOut": {
+        "type": "crossfade",
+        "durationFrames": 10
+      }
+    },
+    {
+      "id": "sc_03_bridge_data",
+      "durationSec": 3,
+      "narrativePurpose": "Transisi cepat menuju fakta angka.",
+      "compositionMode": "2.5d",
+      "environmentId": "env_futuristic_lab_01",
+      "layers": [
+        {
+          "id": "sc_03_bridge_data_bg",
+          "kind": "background",
+          "assetId": "vis_bg_cyber_lab",
+          "depth": -8,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_03_bridge_data_punch",
+          "kind": "text",
+          "text": "LIHAT ANGKANYA!",
+          "depth": 0.2,
+          "position": {
+            "x": 0,
+            "y": 0.1,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.05,
+            "y": 1.05,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "center",
+          "animations": [
+            {
+              "preset": "anticipation_pop",
+              "startSec": 0,
+              "durationSec": 0.65,
+              "intensity": 0.9
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "whip_pan",
+        "startPosition": {
+          "x": -0.45,
+          "y": 0,
+          "z": 5
+        },
+        "intensity": 0.85,
+        "direction": "right"
+      },
+      "vfx": [
+        {
+          "type": "speed_lines",
+          "intensity": 0.8,
+          "color": "#ffffff"
+        },
+        {
+          "type": "motion_blur",
+          "intensity": 0.55
+        },
+        {
+          "type": "particles",
+          "intensity": 0.5
+        }
+      ],
+      "transitionOut": {
+        "type": "whip_pan",
+        "durationFrames": 8
+      }
+    },
+    {
+      "id": "sc_04_energy_compare",
+      "durationSec": 8,
+      "narrativePurpose": "Perbandingan 3D energi surya vs konsumsi global.",
+      "compositionMode": "hybrid",
+      "environmentId": "env_data_grid_01",
+      "layers": [
+        {
+          "id": "sc_04_energy_compare_bg",
+          "kind": "background",
+          "assetId": "vis_bg_data_grid",
+          "depth": -10,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 0.95,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_04_energy_compare_title",
+          "kind": "text",
+          "text": "SURYA VS KONSUMSI BUMI",
+          "depth": 0.25,
+          "position": {
+            "x": 0,
+            "y": 1.55,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            {
+              "preset": "fade_in",
+              "startSec": 0,
+              "durationSec": 0.4
+            }
+          ]
+        }
+      ],
+      "objects3d": [
+        {
+          "id": "sc_04_energy_compare_floor",
+          "primitive": "plane",
+          "position": {
+            "x": 0,
+            "y": -1.6,
+            "z": -3
+          },
+          "rotation": {
+            "x": -1.5708,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 12,
+            "y": 12,
+            "z": 1
+          },
+          "color": "#1e293b",
+          "receiveShadow": true
+        },
+        {
+          "id": "sc_04_energy_compare_bar_left",
+          "primitive": "box",
+          "position": {
+            "x": -0.95,
+            "y": 0.09999999999999987,
+            "z": -3
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0.25,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.9,
+            "y": 3.4,
+            "z": 0.9
+          },
+          "color": "#f59e0b",
+          "castShadow": true,
+          "receiveShadow": true,
+          "animations": [
+            {
+              "preset": "secondary_bob",
+              "intensity": 0.35
+            }
+          ]
+        },
+        {
+          "id": "sc_04_energy_compare_bar_right",
+          "primitive": "box",
+          "position": {
+            "x": 0.95,
+            "y": -1.1500000000000001,
+            "z": -3
+          },
+          "rotation": {
+            "x": 0,
+            "y": -0.25,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.9,
+            "y": 0.9,
+            "z": 0.9
+          },
+          "color": "#00f5d4",
+          "castShadow": true,
+          "receiveShadow": true,
+          "animations": [
+            {
+              "preset": "secondary_bob",
+              "intensity": 0.45
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "orbit",
+        "startPosition": {
+          "x": -0.8,
+          "y": 0.5,
+          "z": 5.4
+        },
+        "focusTarget": {
+          "x": 0,
+          "y": 0,
+          "z": -3
+        },
+        "intensity": 0.85,
+        "easing": "ease_in_out"
+      },
+      "vfx": [
+        {
+          "type": "fog",
+          "intensity": 0.45
+        },
+        {
+          "type": "sparks",
+          "intensity": 0.55
+        }
+      ],
+      "transitionOut": {
+        "type": "cut",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "sc_05_scientist_efficiency",
+      "durationSec": 8,
+      "narrativePurpose": "Dr. Sari menjelaskan efisiensi panel surya modern.",
+      "compositionMode": "hybrid",
+      "environmentId": "env_futuristic_lab_01",
+      "characterIds": [
+        "char_scientist_01"
+      ],
+      "layers": [
+        {
+          "id": "sc_05_scientist_efficiency_bg",
+          "kind": "background",
+          "assetId": "vis_bg_cyber_lab",
+          "depth": -10,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 0.95,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_05_scientist_efficiency_char",
+          "kind": "character",
+          "characterId": "char_scientist_01",
+          "depth": -1.3,
+          "position": {
+            "x": 0,
+            "y": -1.5,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.95,
+            "y": 0.95,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            {
+              "preset": "squash_stretch",
+              "intensity": 0.6
+            },
+            {
+              "preset": "follow_through",
+              "startSec": 0,
+              "durationSec": 1,
+              "intensity": 0.7
+            }
+          ]
+        },
+        {
+          "id": "sc_05_scientist_efficiency_stat",
+          "kind": "text",
+          "text": "EFISIENSI PANEL ~22%",
+          "depth": 0.25,
+          "position": {
+            "x": 0,
+            "y": 1.55,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            {
+              "preset": "fade_in",
+              "startSec": 0,
+              "durationSec": 0.45
+            }
+          ]
+        }
+      ],
+      "objects3d": [
+        {
+          "id": "sc_05_scientist_efficiency_orb",
+          "primitive": "sphere",
+          "position": {
+            "x": 0,
+            "y": 0.4,
+            "z": -3.4
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.5,
+            "y": 1.5,
+            "z": 1.5
+          },
+          "color": "#00f5d4",
+          "castShadow": true,
+          "animations": [
+            {
+              "preset": "float",
+              "intensity": 0.9
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "dolly_in",
+        "startPosition": {
+          "x": 0,
+          "y": 0.1,
+          "z": 5.3
+        },
+        "intensity": 0.75,
+        "easing": "ease_out_cubic"
+      },
+      "vfx": [
+        {
+          "type": "impact",
+          "intensity": 0.85,
+          "startSec": 0.15,
+          "durationSec": 0.55,
+          "color": "#00f5d4"
+        },
+        {
+          "type": "glow",
+          "intensity": 0.55,
+          "color": "#00f5d4"
+        },
+        {
+          "type": "camera_shake",
+          "intensity": 0.45,
+          "startSec": 0.15,
+          "durationSec": 0.6
+        }
+      ],
+      "transitionOut": {
+        "type": "crossfade",
+        "durationFrames": 10
+      }
+    },
+    {
+      "id": "sc_06_storage_challenge",
+      "durationSec": 7,
+      "narrativePurpose": "Tantangan utama: penyimpanan baterai malam hari.",
+      "compositionMode": "hybrid",
+      "environmentId": "env_jakarta_rooftop_01",
+      "layers": [
+        {
+          "id": "sc_06_storage_challenge_bg",
+          "kind": "background",
+          "assetId": "vis_bg_city_dusk",
+          "depth": -10,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_06_storage_challenge_title",
+          "kind": "text",
+          "text": "TANTANGAN: BATERAI",
+          "depth": 0.25,
+          "position": {
+            "x": 0,
+            "y": 1.55,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            {
+              "preset": "fade_in",
+              "startSec": 0.2,
+              "durationSec": 0.6
+            }
+          ]
+        }
+      ],
+      "objects3d": [
+        {
+          "id": "sc_06_storage_challenge_monument",
+          "primitive": "cylinder",
+          "position": {
+            "x": 0,
+            "y": -0.2,
+            "z": -3.2
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.2,
+            "y": 2.8,
+            "z": 1.2
+          },
+          "color": "#f72585",
+          "castShadow": true,
+          "receiveShadow": true,
+          "animations": [
+            {
+              "preset": "float",
+              "intensity": 0.5
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "reveal",
+        "startPosition": {
+          "x": -0.25,
+          "y": -0.6,
+          "z": 4.8
+        },
+        "intensity": 0.85,
+        "easing": "ease_out_cubic"
+      },
+      "vfx": [
+        {
+          "type": "light_rays",
+          "intensity": 0.6
+        },
+        {
+          "type": "glow",
+          "intensity": 0.5
+        }
+      ],
+      "transitionOut": {
+        "type": "crossfade",
+        "durationFrames": 12
+      }
+    },
+    {
+      "id": "sc_07_cost_drop",
+      "durationSec": 7,
+      "narrativePurpose": "Penurunan biaya panel surya dalam 10 tahun terakhir.",
+      "compositionMode": "hybrid",
+      "environmentId": "env_data_grid_01",
+      "layers": [
+        {
+          "id": "sc_07_cost_drop_bg",
+          "kind": "background",
+          "assetId": "vis_bg_data_grid",
+          "depth": -10,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 0.95,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_07_cost_drop_title",
+          "kind": "text",
+          "text": "BIAYA TURUN 85%",
+          "depth": 0.25,
+          "position": {
+            "x": 0,
+            "y": 1.55,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            {
+              "preset": "fade_in",
+              "startSec": 0,
+              "durationSec": 0.4
+            }
+          ]
+        }
+      ],
+      "objects3d": [
+        {
+          "id": "sc_07_cost_drop_floor",
+          "primitive": "plane",
+          "position": {
+            "x": 0,
+            "y": -1.6,
+            "z": -3
+          },
+          "rotation": {
+            "x": -1.5708,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 12,
+            "y": 12,
+            "z": 1
+          },
+          "color": "#1e293b",
+          "receiveShadow": true
+        },
+        {
+          "id": "sc_07_cost_drop_bar_left",
+          "primitive": "box",
+          "position": {
+            "x": -0.95,
+            "y": 0,
+            "z": -3
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0.25,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.9,
+            "y": 3.2,
+            "z": 0.9
+          },
+          "color": "#ef4444",
+          "castShadow": true,
+          "receiveShadow": true,
+          "animations": [
+            {
+              "preset": "secondary_bob",
+              "intensity": 0.35
+            }
+          ]
+        },
+        {
+          "id": "sc_07_cost_drop_bar_right",
+          "primitive": "box",
+          "position": {
+            "x": 0.95,
+            "y": -1.25,
+            "z": -3
+          },
+          "rotation": {
+            "x": 0,
+            "y": -0.25,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.9,
+            "y": 0.7,
+            "z": 0.9
+          },
+          "color": "#10b981",
+          "castShadow": true,
+          "receiveShadow": true,
+          "animations": [
+            {
+              "preset": "secondary_bob",
+              "intensity": 0.45
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "orbit",
+        "startPosition": {
+          "x": -0.8,
+          "y": 0.5,
+          "z": 5.4
+        },
+        "focusTarget": {
+          "x": 0,
+          "y": 0,
+          "z": -3
+        },
+        "intensity": 0.85,
+        "easing": "ease_in_out"
+      },
+      "vfx": [
+        {
+          "type": "fog",
+          "intensity": 0.45
+        },
+        {
+          "type": "sparks",
+          "intensity": 0.55
+        }
+      ],
+      "transitionOut": {
+        "type": "cut",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "sc_08_bridge_future",
+      "durationSec": 3,
+      "narrativePurpose": "Transisi ke solusi masa depan.",
+      "compositionMode": "2.5d",
+      "environmentId": "env_tropical_street_01",
+      "layers": [
+        {
+          "id": "sc_08_bridge_future_bg",
+          "kind": "background",
+          "assetId": "vis_bg_tropical_day",
+          "depth": -8,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_08_bridge_future_punch",
+          "kind": "text",
+          "text": "MASA DEPAN CERAH",
+          "depth": 0.2,
+          "position": {
+            "x": 0,
+            "y": 0.1,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.05,
+            "y": 1.05,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "center",
+          "animations": [
+            {
+              "preset": "anticipation_pop",
+              "startSec": 0,
+              "durationSec": 0.65,
+              "intensity": 0.9
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "whip_pan",
+        "startPosition": {
+          "x": -0.45,
+          "y": 0,
+          "z": 5
+        },
+        "intensity": 0.85,
+        "direction": "right"
+      },
+      "vfx": [
+        {
+          "type": "speed_lines",
+          "intensity": 0.8,
+          "color": "#ffffff"
+        },
+        {
+          "type": "motion_blur",
+          "intensity": 0.55
+        },
+        {
+          "type": "particles",
+          "intensity": 0.5
+        }
+      ],
+      "transitionOut": {
+        "type": "whip_pan",
+        "durationFrames": 8
+      }
+    },
+    {
+      "id": "sc_09_indonesia_potential",
+      "durationSec": 7,
+      "narrativePurpose": "Potensi khatulistiwa Indonesia sepanjang tahun.",
+      "compositionMode": "hybrid",
+      "environmentId": "env_tropical_street_01",
+      "characterIds": [
+        "char_narrator_01"
+      ],
+      "layers": [
+        {
+          "id": "sc_09_indonesia_potential_bg",
+          "kind": "background",
+          "assetId": "vis_bg_tropical_day",
+          "depth": -10,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 0.95,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_09_indonesia_potential_char",
+          "kind": "character",
+          "characterId": "char_narrator_01",
+          "depth": -1.3,
+          "position": {
+            "x": 0,
+            "y": -1.5,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.95,
+            "y": 0.95,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            {
+              "preset": "squash_stretch",
+              "intensity": 0.6
+            },
+            {
+              "preset": "follow_through",
+              "startSec": 0,
+              "durationSec": 1,
+              "intensity": 0.7
+            }
+          ]
+        },
+        {
+          "id": "sc_09_indonesia_potential_stat",
+          "kind": "text",
+          "text": "KHATULISTIWA: 3.200 GW",
+          "depth": 0.25,
+          "position": {
+            "x": 0,
+            "y": 1.55,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            {
+              "preset": "fade_in",
+              "startSec": 0,
+              "durationSec": 0.45
+            }
+          ]
+        }
+      ],
+      "objects3d": [
+        {
+          "id": "sc_09_indonesia_potential_orb",
+          "primitive": "sphere",
+          "position": {
+            "x": 0,
+            "y": 0.4,
+            "z": -3.4
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.5,
+            "y": 1.5,
+            "z": 1.5
+          },
+          "color": "#f59e0b",
+          "castShadow": true,
+          "animations": [
+            {
+              "preset": "float",
+              "intensity": 0.9
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "dolly_in",
+        "startPosition": {
+          "x": 0,
+          "y": 0.1,
+          "z": 5.3
+        },
+        "intensity": 0.75,
+        "easing": "ease_out_cubic"
+      },
+      "vfx": [
+        {
+          "type": "impact",
+          "intensity": 0.85,
+          "startSec": 0.15,
+          "durationSec": 0.55,
+          "color": "#f59e0b"
+        },
+        {
+          "type": "glow",
+          "intensity": 0.55,
+          "color": "#f59e0b"
+        },
+        {
+          "type": "camera_shake",
+          "intensity": 0.45,
+          "startSec": 0.15,
+          "durationSec": 0.6
+        }
+      ],
+      "transitionOut": {
+        "type": "crossfade",
+        "durationFrames": 10
+      }
+    },
+    {
+      "id": "sc_10_outro_cta",
+      "durationSec": 6,
+      "narrativePurpose": "Ajakan diskusi komentar dan subscribe.",
+      "compositionMode": "2.5d",
+      "environmentId": "env_jakarta_rooftop_01",
+      "characterIds": [
+        "char_narrator_01"
+      ],
+      "layers": [
+        {
+          "id": "sc_10_outro_cta_bg",
+          "kind": "background",
+          "assetId": "vis_bg_city_dusk",
+          "depth": -9,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "center"
+        },
+        {
+          "id": "sc_10_outro_cta_char",
+          "kind": "character",
+          "characterId": "char_narrator_01",
+          "variant": "excited",
+          "depth": -1.5,
+          "position": {
+            "x": 0,
+            "y": -1.5,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            {
+              "preset": "breathe",
+              "intensity": 0.8
+            },
+            {
+              "preset": "secondary_bob",
+              "intensity": 0.5
+            }
+          ]
+        },
+        {
+          "id": "sc_10_outro_cta_cta",
+          "kind": "text",
+          "text": "KOMEN PENDAPATMU!",
+          "depth": 0.25,
+          "position": {
+            "x": 0,
+            "y": 1.55,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            {
+              "preset": "fade_in",
+              "startSec": 0,
+              "durationSec": 0.5
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "pull_out",
+        "startPosition": {
+          "x": 0,
+          "y": 0,
+          "z": 4.6
+        },
+        "intensity": 0.65,
+        "easing": "ease_out_cubic"
+      },
+      "vfx": [
+        {
+          "type": "glow",
+          "intensity": 0.45
+        },
+        {
+          "type": "dust",
+          "intensity": 0.4
+        }
+      ]
+    }
+  ]
+}

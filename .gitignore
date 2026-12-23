@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.tmp/
+tmp/
+renders/
+projects/wf_demo_*/
+workflow_state.json
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.log
+.env
+.env.local
+.DS_Store
+Thumbs.db

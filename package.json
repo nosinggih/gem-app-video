@@ -1,0 +1,34 @@
+{
+  "name": "ai-video-production-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable, deterministic, modular AI Video Production Engine for YouTube Shorts",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "validate": "tsx src/cli/validate.ts --spec projects/demo_minimal_short/production.spec.json --assets assets/manifest.json",
+    "demo:scene": "tsx src/cli/demoScene.ts --spec projects/demo_minimal_short/production.spec.json --assets assets/manifest.json",
+    "demo:visual": "tsx src/cli/verifyVisualEngine.ts --spec projects/phase2_visual_showcase/production.spec.json --assets assets/manifest.json",
+    "render": "tsx src/cli/renderScenes.ts --spec projects/phase2_visual_showcase/production.spec.json --assets assets/manifest.json",
+    "sync:audio": "tsx src/cli/syncAudio.ts --spec projects/demo_minimal_short/production.spec.json --provider synthetic --aligner silence --duration-sec 13.4",
+    "compose": "tsx src/cli/composeFinal.ts --spec projects/phase2_visual_showcase/production.spec.json --demo-audio",
+    "demo:library": "tsx src/cli/buildFromTemplates.ts",
+    "demo:workflow": "tsx src/cli/runWorkflowDemo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.25.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "playwright": "^1.66.1",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": {
+    "id": "phase2_visual_showcase",
+    "title": "Showcase Visual Engine: 2.5D, 3D, dan Hybrid",
+    "language": "id-ID",
+    "description": "Empat scene representatif untuk menguji mode 2.5D, 3D, Hybrid, animasi prosedural, preset kamera, dan seluruh modul VFX secara deterministik.",
+    "seed": 20260202
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspectRatio": "9:16",
+    "format": "mp4",
+    "videoCodec": "h264",
+    "audioCodec": "aac"
+  },
+  "style": {
+    "stylePackId": "style_comic_edutainment_v1",
+    "palette": {
+      "background": "#121826",
+      "primary": "#2a9d8f",
+      "accent": "#f4a261",
+      "text": "#f8f9fa"
+    },
+    "lightingPreset": "warm_dusk_rim",
+    "fogColor": "#161d2f",
+    "fogDensity": 0.028
+  },
+  "assetManifestPath": "assets/manifest.json",
+  "render": {
+    "mode": "preview",
+    "frameSink": "png_sequence",
+    "outputPath": "projects/phase2_visual_showcase/renders/showcase.mp4",
+    "tempDir": ".tmp/phase2_visual_showcase",
+    "deterministic": true,
+    "resolutionScale": 1
+  },
+  "scenes": [
+    {
+      "id": "scene_01_25d_parallax",
+      "durationSec": 3,
+      "narrativePurpose": "Uji mode 2.5D: pemisahan depth parallax, anchor bottom_center stabil, parent-child prop, dan VFX atmosfer.",
+      "compositionMode": "2.5d",
+      "environmentId": "env_jakarta_rooftop_01",
+      "characterIds": ["char_narrator_01"],
+      "layers": [
+        {
+          "id": "bg_dusk",
+          "kind": "background",
+          "assetId": "vis_bg_city_dusk",
+          "depth": -9,
+          "position": { "x": 0, "y": 0, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1, "y": 1, "z": 1 },
+          "opacity": 1,
+          "anchor": "center"
+        },
+        {
+          "id": "mg_skyline",
+          "kind": "midground",
+          "assetId": "vis_mg_skyline_silhouette",
+          "depth": -5,
+          "position": { "x": 0, "y": -1.4, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1.15, "y": 1.15, "z": 1 },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            { "preset": "drift", "intensity": 0.5, "easing": "linear" }
+          ]
+        },
+        {
+          "id": "char_host",
+          "kind": "character",
+          "characterId": "char_narrator_01",
+          "variant": "neutral",
+          "depth": -1.8,
+          "position": { "x": -0.15, "y": -1.5, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1, "y": 1, "z": 1 },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            { "preset": "anticipation_pop", "startSec": 0, "durationSec": 1.0, "intensity": 0.9 },
+            { "preset": "breathe", "intensity": 0.7 }
+          ]
+        },
+        {
+          "id": "prop_badge",
+          "kind": "prop",
+          "assetId": "vis_fg_heat_badge",
+          "parentId": "char_host",
+          "depth": 0.25,
+          "position": { "x": 0.62, "y": 2.35, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 0.34, "y": 0.34, "z": 1 },
+          "opacity": 1,
+          "anchor": "center",
+          "animations": [
+            { "preset": "overlapping_sway", "intensity": 1.0 },
+            { "preset": "fade_in", "startSec": 0.3, "durationSec": 0.6 }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "parallax_move",
+        "startPosition": { "x": -0.35, "y": 0, "z": 5.2 },
+        "intensity": 0.85,
+        "easing": "ease_in_out",
+        "direction": "right"
+      },
+      "vfx": [
+        { "type": "dust", "intensity": 0.5, "color": "#ffd166" },
+        { "type": "light_rays", "intensity": 0.65, "color": "#ffbe76" },
+        { "type": "atmospheric", "intensity": 0.45, "color": "#a8dadc" }
+      ],
+      "transitionOut": { "type": "crossfade", "durationFrames": 10 }
+    },
+    {
+      "id": "scene_02_3d_environment",
+      "durationSec": 3,
+      "narrativePurpose": "Uji mode 3D: pencahayaan, bayangan, fog, animasi objek 3D, dan kamera orbit.",
+      "compositionMode": "3d",
+      "environmentId": "env_jakarta_rooftop_01",
+      "layers": [],
+      "objects3d": [
+        {
+          "id": "plaza_floor",
+          "primitive": "plane",
+          "position": { "x": 0, "y": -1.6, "z": -3 },
+          "rotation": { "x": -1.5708, "y": 0, "z": 0 },
+          "scale": { "x": 14, "y": 14, "z": 1 },
+          "color": "#2b4162",
+          "receiveShadow": true
+        },
+        {
+          "id": "tower_main",
+          "primitive": "box",
+          "position": { "x": 0, "y": 0.1, "z": -3.2 },
+          "rotation": { "x": 0, "y": 0.4, "z": 0 },
+          "scale": { "x": 1.4, "y": 3.4, "z": 1.4 },
+          "color": "#e76f51",
+          "castShadow": true,
+          "receiveShadow": true,
+          "animations": [
+            { "preset": "secondary_bob", "intensity": 0.5 }
+          ]
+        },
+        {
+          "id": "cooling_orb",
+          "primitive": "sphere",
+          "position": { "x": 1.35, "y": 0.8, "z": -2.4 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 0.75, "y": 0.75, "z": 0.75 },
+          "color": "#2a9d8f",
+          "castShadow": true,
+          "animations": [
+            { "preset": "float", "intensity": 1.2 }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "orbit",
+        "startPosition": { "x": -0.9, "y": 0.6, "z": 5.4 },
+        "focusTarget": { "x": 0, "y": 0, "z": -3.0 },
+        "intensity": 0.9,
+        "easing": "ease_in_out"
+      },
+      "vfx": [
+        { "type": "fog", "intensity": 0.6, "color": "#161d2f" },
+        { "type": "sparks", "intensity": 0.7, "color": "#f4a261" },
+        { "type": "smoke", "intensity": 0.45, "color": "#8d99ae" }
+      ],
+      "transitionOut": { "type": "cut", "durationFrames": 0 }
+    },
+    {
+      "id": "scene_03_hybrid_hero",
+      "durationSec": 3,
+      "narrativePurpose": "Uji mode Hybrid: objek 3D + karakter 2D squash_stretch + teks overlay + VFX impact/flash/shake/distortion.",
+      "compositionMode": "hybrid",
+      "environmentId": "env_jakarta_rooftop_01",
+      "characterIds": ["char_narrator_01"],
+      "layers": [
+        {
+          "id": "hybrid_bg",
+          "kind": "background",
+          "assetId": "vis_bg_city_dusk",
+          "depth": -10,
+          "position": { "x": 0, "y": 0, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1, "y": 1, "z": 1 },
+          "opacity": 0.95,
+          "anchor": "center"
+        },
+        {
+          "id": "hybrid_char",
+          "kind": "character",
+          "characterId": "char_narrator_01",
+          "depth": -1.2,
+          "position": { "x": 0, "y": -1.45, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 0.95, "y": 0.95, "z": 1 },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            { "preset": "squash_stretch", "intensity": 0.85 },
+            { "preset": "follow_through", "startSec": 0, "durationSec": 1.1, "intensity": 0.8 }
+          ]
+        },
+        {
+          "id": "hybrid_headline",
+          "kind": "text",
+          "text": "EFEK PULAU PANAS",
+          "depth": 0.2,
+          "position": { "x": 0, "y": 1.55, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1, "y": 1, "z": 1 },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            { "preset": "fade_in", "startSec": 0, "durationSec": 0.5, "easing": "ease_out" }
+          ]
+        }
+      ],
+      "objects3d": [
+        {
+          "id": "heat_pillar_left",
+          "primitive": "cylinder",
+          "position": { "x": -1.4, "y": -0.4, "z": -3.5 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 0.7, "y": 3.0, "z": 0.7 },
+          "color": "#e63946",
+          "castShadow": true
+        },
+        {
+          "id": "heat_pillar_right",
+          "primitive": "cone",
+          "position": { "x": 1.4, "y": -0.2, "z": -3.5 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 0.9, "y": 2.6, "z": 0.9 },
+          "color": "#f4a261",
+          "castShadow": true
+        }
+      ],
+      "camera": {
+        "preset": "dolly_in",
+        "startPosition": { "x": 0, "y": 0.1, "z": 5.4 },
+        "intensity": 0.9,
+        "easing": "ease_out_cubic"
+      },
+      "vfx": [
+        { "type": "camera_shake", "intensity": 0.75, "startSec": 0.2, "durationSec": 1.2 },
+        { "type": "impact", "intensity": 1.0, "startSec": 0.2, "durationSec": 0.6, "color": "#ff9f1c" },
+        { "type": "flash", "intensity": 0.8, "startSec": 0.2, "durationSec": 0.35, "color": "#ffffff" },
+        { "type": "glow", "intensity": 0.6, "color": "#f4a261" },
+        { "type": "screen_distortion", "intensity": 0.45 }
+      ],
+      "transitionOut": { "type": "whip_pan", "durationFrames": 8 }
+    },
+    {
+      "id": "scene_04_kinetic_whip",
+      "durationSec": 2,
+      "narrativePurpose": "Uji kamera whip_pan dan VFX speed_lines + particles + motion_blur.",
+      "compositionMode": "2.5d",
+      "layers": [
+        {
+          "id": "bg_kinetic",
+          "kind": "background",
+          "assetId": "vis_bg_city_dusk",
+          "depth": -8,
+          "position": { "x": 0, "y": 0, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1, "y": 1, "z": 1 },
+          "opacity": 1,
+          "anchor": "center"
+        }
+      ],
+      "camera": {
+        "preset": "whip_pan",
+        "startPosition": { "x": -0.5, "y": 0, "z": 5.0 },
+        "intensity": 0.9,
+        "direction": "right"
+      },
+      "vfx": [
+        { "type": "speed_lines", "intensity": 0.85, "color": "#ffffff" },
+        { "type": "particles", "intensity": 0.7, "color": "#a8dadc" },
+        { "type": "motion_blur", "intensity": 0.65 }
+      ]
+    }
+  ]
+}

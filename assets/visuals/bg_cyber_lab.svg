@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="cyber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070b1a"/>
+      <stop offset="60%" stop-color="#111d42"/>
+      <stop offset="100%" stop-color="#1d3557"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#cyber)"/>
+  <g stroke="#00f5d4" stroke-opacity="0.16" stroke-width="3">
+    <line x1="0" y1="1300" x2="1080" y2="1300"/>
+    <line x1="0" y1="1450" x2="1080" y2="1450"/>
+    <line x1="0" y1="1620" x2="1080" y2="1620"/>
+    <line x1="270" y1="1200" x2="80" y2="1920"/>
+    <line x1="540" y1="1200" x2="540" y2="1920"/>
+    <line x1="810" y1="1200" x2="1000" y2="1920"/>
+  </g>
+</svg>

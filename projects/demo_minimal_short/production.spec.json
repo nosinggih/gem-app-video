@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": {
+    "id": "demo_minimal_short_001",
+    "title": "Kenapa Kota Besar Lebih Panas di Malam Hari?",
+    "language": "id-ID",
+    "description": "Spesifikasi produksi minimal Phase 1 yang mendemonstrasikan mode 2.5D, Hybrid, dan 3D secara deterministik.",
+    "seed": 20261223
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspectRatio": "9:16",
+    "format": "mp4",
+    "videoCodec": "h264",
+    "audioCodec": "aac"
+  },
+  "style": {
+    "stylePackId": "style_comic_edutainment_v1",
+    "palette": {
+      "background": "#141b2d",
+      "primary": "#2a9d8f",
+      "accent": "#e76f51",
+      "text": "#f8f9fa"
+    },
+    "lightingPreset": "warm_dusk_rim",
+    "fogColor": "#1d2438",
+    "fogDensity": 0.025
+  },
+  "assetManifestPath": "assets/manifest.json",
+  "audio": {
+    "voiceover": {
+      "provider": "gemini-tts",
+      "voiceId": "id-ID-standard-narrator",
+      "scriptText": "Pernah merasa udara kota tetap gerah meski matahari sudah terbenam? Ini efek pulau panas perkotaan."
+    },
+    "ducking": {
+      "enabled": true,
+      "thresholdDb": -24,
+      "ratio": 6,
+      "reductionDb": -10
+    },
+    "normalization": {
+      "enabled": true,
+      "targetLufs": -14,
+      "truePeakDb": -1.5
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "language": "id-ID",
+    "stylePreset": "shorts_bold_center",
+    "maxCharsPerLine": 24,
+    "position": "bottom"
+  },
+  "render": {
+    "mode": "preview",
+    "frameSink": "png_sequence",
+    "outputPath": "projects/demo_minimal_short/renders/final.mp4",
+    "tempDir": ".tmp/demo_minimal_short",
+    "deterministic": true,
+    "resolutionScale": 1
+  },
+  "scenes": [
+    {
+      "id": "scene_01_hook",
+      "durationSec": 4,
+      "narrativePurpose": "Hook visual: kota senja terasa panas dengan karakter host masuk dari kiri.",
+      "visualDescription": "Lapisan langit senja, siluet gedung parallax, dan host Raka di foreground.",
+      "compositionMode": "2.5d",
+      "environmentId": "env_jakarta_rooftop_01",
+      "characterIds": ["char_narrator_01"],
+      "layers": [
+        {
+          "id": "layer_bg_sky",
+          "kind": "background",
+          "assetId": "vis_bg_city_dusk",
+          "depth": -8,
+          "position": { "x": 0, "y": 0, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1.2, "y": 1.2, "z": 1 },
+          "opacity": 1,
+          "anchor": "center"
+        },
+        {
+          "id": "layer_mg_skyline",
+          "kind": "midground",
+          "assetId": "vis_mg_skyline_silhouette",
+          "depth": -4.5,
+          "position": { "x": 0, "y": -0.3, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1.05, "y": 1.05, "z": 1 },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            {
+              "preset": "drift",
+              "target": "position",
+              "intensity": 0.4,
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "layer_char_host",
+          "kind": "character",
+          "characterId": "char_narrator_01",
+          "variant": "neutral",
+          "depth": -1.5,
+          "position": { "x": -0.1, "y": -0.6, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1, "y": 1, "z": 1 },
+          "opacity": 1,
+          "anchor": "bottom_center",
+          "animations": [
+            {
+              "preset": "slide_in",
+              "target": "position",
+              "startSec": 0,
+              "durationSec": 1.2,
+              "intensity": 1.0,
+              "easing": "ease_out_cubic"
+            },
+            {
+              "preset": "breathe",
+              "target": "scale",
+              "intensity": 0.8
+            }
+          ]
+        },
+        {
+          "id": "layer_heat_badge",
+          "kind": "prop",
+          "assetId": "vis_fg_heat_badge",
+          "parentId": "layer_char_host",
+          "depth": 0.2,
+          "position": { "x": 0.45, "y": 0.85, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 0.5, "y": 0.5, "z": 1 },
+          "opacity": 1,
+          "anchor": "center",
+          "animations": [
+            {
+              "preset": "float",
+              "target": "position",
+              "intensity": 1.0
+            },
+            {
+              "preset": "fade_in",
+              "target": "opacity",
+              "startSec": 0.4,
+              "durationSec": 0.8,
+              "easing": "ease_out"
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "preset": "slow_push_in",
+        "startPosition": { "x": 0, "y": 0, "z": 5 },
+        "intensity": 0.7,
+        "easing": "ease_in_out",
+        "zoom": 1.08
+      },
+      "vfx": [
+        {
+          "type": "dust",
+          "intensity": 0.35,
+          "color": "#ffbe76"
+        },
+        {
+          "type": "atmospheric",
+          "intensity": 0.4
+        }
+      ],
+      "transitionOut": {
+        "type": "crossfade",
+        "durationFrames": 12
+      }
+    },
+    {
+      "id": "scene_02_hybrid_heat_island",
+      "durationSec": 3,
+      "narrativePurpose": "Penjelasan visual hybrid: blok bangunan 3D menyerap panas dengan overlay karakter 2D.",
+      "compositionMode": "hybrid",
+      "environmentId": "env_jakarta_rooftop_01",
+      "layers": [
+        {
+          "id": "layer_hybrid_bg",
+          "kind": "background",
+          "assetId": "vis_bg_city_dusk",
+          "depth": -10,
+          "position": { "x": 0, "y": 0, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1.3, "y": 1.3, "z": 1 },
+          "opacity": 0.9,
+          "anchor": "center"
+        },
+        {
+          "id": "layer_hybrid_title",
+          "kind": "text",
+          "text": "URBAN HEAT ISLAND",
+          "depth": -1,
+          "position": { "x": 0, "y": 0.65, "z": 0 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1, "y": 1, "z": 1 },
+          "opacity": 1,
+          "anchor": "top_center",
+          "animations": [
+            {
+              "preset": "fade_in",
+              "target": "opacity",
+              "startSec": 0,
+              "durationSec": 0.6,
+              "easing": "ease_out"
+            }
+          ]
+        }
+      ],
+      "objects3d": [
+        {
+          "id": "tower_center_3d",
+          "primitive": "box",
+          "position": { "x": 0, "y": -0.5, "z": -3 },
+          "rotation": { "x": 0, "y": 0.35, "z": 0 },
+          "scale": { "x": 1.2, "y": 3.4, "z": 1.2 },
+          "color": "#e76f51",
+          "castShadow": true,
+          "receiveShadow": true
+        }
+      ],
+      "camera": {
+        "preset": "orbit",
+        "startPosition": { "x": -0.6, "y": 0.3, "z": 5.5 },
+        "endPosition": { "x": 0.6, "y": 0.4, "z": 5.2 },
+        "intensity": 0.6,
+        "easing": "ease_in_out"
+      },
+      "vfx": [
+        {
+          "type": "screen_distortion",
+          "intensity": 0.3
+        },
+        {
+          "type": "glow",
+          "intensity": 0.5,
+          "color": "#ff7f50"
+        }
+      ],
+      "transitionOut": {
+        "type": "cut",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "scene_03_outro_3d",
+      "durationSec": 3,
+      "narrativePurpose": "Penutup 3D: pendinginan kota dengan ruang hijau.",
+      "compositionMode": "3d",
+      "environmentId": "env_jakarta_rooftop_01",
+      "layers": [],
+      "objects3d": [
+        {
+          "id": "ground_3d",
+          "primitive": "plane",
+          "position": { "x": 0, "y": -1.5, "z": -3 },
+          "rotation": { "x": -1.5708, "y": 0, "z": 0 },
+          "scale": { "x": 10, "y": 10, "z": 1 },
+          "color": "#264653",
+          "receiveShadow": true
+        },
+        {
+          "id": "green_canopy_3d",
+          "primitive": "sphere",
+          "position": { "x": 0, "y": -0.2, "z": -3 },
+          "rotation": { "x": 0, "y": 0, "z": 0 },
+          "scale": { "x": 1.4, "y": 1.4, "z": 1.4 },
+          "color": "#2a9d8f",
+          "castShadow": true
+        }
+      ],
+      "camera": {
+        "preset": "dolly_out",
+        "startPosition": { "x": 0, "y": 0.2, "z": 4.2 },
+        "intensity": 0.8,
+        "easing": "ease_out_cubic"
+      },
+      "vfx": [
+        {
+          "type": "fog",
+          "intensity": 0.25,
+          "color": "#1d2438"
+        }
+      ]
+    }
+  ]
+}
